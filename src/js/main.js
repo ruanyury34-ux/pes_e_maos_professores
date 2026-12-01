@@ -4,8 +4,19 @@ import { galeriaSection } from './secoes/galeria.js'
 import { relatosSection } from './secoes/relatos.js'
 import { footerSection } from './secoes/footer.js'
 
-const secoes = ["hero", "sobre", "servicos", "galeria", "precos", "relatos", "footer"]
-async function carregarSecoes(nome) {
+function iniciarPaginaHome(){
+
+    mostraSlide()
+    galeriaSection()
+    relatosSection()
+    footerSection()
+}
+if(document.getElementosById("hero")){
+    iniciarPaginaHome()
+}
+
+
+/*async function carregarSecoes(nome) {
     const secaoHTML = await fetch(`src/partials/${nome}.html`)
     document.getElementById(nome).innerHTML = await secaoHTML.text()
 }
@@ -29,6 +40,9 @@ if(window.location.pathname === '' || window.location.pathname === '/' || window
     montarPagina()
 
 }
+    */
+
+
 lucide.createIcons();
 const botaotopo = document.querySelector(".btn-topo")
 botaotopo.addEventListener("click", ()=>{
